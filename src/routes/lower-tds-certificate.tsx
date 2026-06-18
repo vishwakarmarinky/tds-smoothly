@@ -1,11 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type ReactNode, type FormEvent } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
 import {
   ArrowRight,
   Check,
   ShieldCheck,
   Globe2,
-  Clock,
   Users,
   FileCheck2,
   Headphones,
@@ -16,7 +15,12 @@ import {
   TrendingDown,
   TrendingUp,
   MessageCircle,
+  Linkedin,
+  Award,
 } from "lucide-react";
+
+const WHATSAPP_URL = "https://wa.me/918080918797";
+const LINKEDIN_URL = "https://www.linkedin.com/in/rinky-vishwakarma-6798234a/";
 
 export const Route = createFileRoute("/lower-tds-certificate")({
   head: () => ({
@@ -48,7 +52,6 @@ function LowerTDSPage() {
         <Solution />
         <WhyUs />
         <Included />
-        <Pricing />
         <FAQ />
         <FinalCTA />
       </main>
@@ -60,33 +63,38 @@ function LowerTDSPage() {
 
 /* ---------- Header ---------- */
 function Header() {
+  const navLinks = [
+    { label: "Home", href: "https://shunya.so/" },
+    { label: "Blogs", href: "https://shunya.so/blogs", active: true },
+    { label: "Consultation", href: "https://shunya.so/consultation" },
+    { label: "Startup India", href: "https://shunya.so/startup-india" },
+  ];
   return (
     <header className="sticky top-0 z-40 w-full">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 sm:py-5">
-        <Link to="/" className="text-2xl font-medium tracking-tight lowercase">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8 sm:py-5">
+        <a href="https://shunya.so" className="text-2xl font-medium tracking-tight lowercase text-foreground">
           shunya
-        </Link>
+        </a>
         <nav className="hidden items-center gap-1 rounded-full border border-border bg-secondary/60 px-2 py-1.5 backdrop-blur md:flex">
-          {[
-            { label: "home", href: "/" },
-            { label: "consultation", href: "#lead-form" },
-            { label: "pricing", href: "#pricing" },
-            { label: "faq", href: "#faq" },
-          ].map((l) => (
+          {navLinks.map((l) => (
             <a
               key={l.label}
               href={l.href}
-              className="rounded-full px-4 py-1.5 text-sm text-muted-foreground transition hover:bg-accent hover:text-foreground"
+              className={`rounded-full px-4 py-1.5 text-sm transition ${
+                l.active
+                  ? "bg-foreground text-background"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
+              }`}
             >
               {l.label}
             </a>
           ))}
         </nav>
         <a
-          href="#lead-form"
-          className="hidden rounded-full bg-secondary/60 px-5 py-2.5 text-sm text-foreground backdrop-blur transition hover:bg-accent sm:inline-flex"
+          href="https://shunya.so/consultation"
+          className="hidden rounded-full border border-border bg-secondary/60 px-5 py-2.5 text-sm text-foreground backdrop-blur transition hover:bg-accent sm:inline-flex"
         >
-          Check Eligibility
+          Start Registration
         </a>
       </div>
     </header>
@@ -99,12 +107,8 @@ function Hero() {
     <section className="radial-hero relative overflow-hidden">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-28">
         <div className="flex flex-col items-start">
-          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-border bg-secondary/60 px-4 py-2 text-xs uppercase tracking-wider text-muted-foreground backdrop-blur">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-            </span>
-            For NRIs Selling Property in India
+          <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary-glow">
+            <ShieldCheck className="h-7 w-7" />
           </div>
 
           <h1 className="text-balance text-4xl font-medium leading-[1.05] tracking-tight lowercase sm:text-5xl lg:text-[64px]">
@@ -130,20 +134,21 @@ function Hero() {
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
-              href="https://wa.me/918080918797"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/40 px-6 py-3.5 text-sm text-foreground backdrop-blur transition hover:bg-accent"
             >
-              Speak With an NRI Tax Expert
+              WhatsApp an Expert
               <MessageCircle className="h-4 w-4 text-success" />
             </a>
           </div>
 
-          <div className="mt-10 grid w-full max-w-2xl grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-4">
+          <div className="mt-10 grid w-full max-w-2xl grid-cols-3 gap-x-6 gap-y-4 text-sm">
             {[
-              { v: "30+", l: "Years Experience" },
-              { v: "500+", l: "NRI Cases Handled" },
-              { v: "100%", l: "Online Process" },
-              { v: "0", l: "India Visits Required" },
+              { v: "1000+", l: "Certificates Issued" },
+              { v: "50+", l: "Countries" },
+              { v: "25 Years", l: "of Legacy" },
             ].map((s) => (
               <div key={s.l}>
                 <div className="text-2xl font-medium text-foreground">{s.v}</div>
@@ -161,58 +166,31 @@ function Hero() {
 
 /* ---------- Lead Form ---------- */
 function LeadForm() {
-  const [submitted, setSubmitted] = useState(false);
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSubmitted(true);
-  }
-
   return (
     <div id="lead-form" className="relative w-full scroll-mt-24 self-start lg:sticky lg:top-24">
       <div className="absolute -inset-px rounded-3xl bg-gradient-to-b from-primary/30 to-transparent opacity-50 blur-xl" />
       <div className="relative rounded-3xl border border-border bg-card/80 p-6 backdrop-blur sm:p-8">
         <div className="mb-6 flex items-center justify-between">
-          <div>
-            <div className="text-xs uppercase tracking-wider text-muted-foreground">Free Eligibility Check</div>
-            <h3 className="mt-1 text-xl font-medium lowercase">tell us about your sale</h3>
-          </div>
+          <h3 className="text-xl font-medium lowercase">tell us about your sale</h3>
           <BadgeCheck className="h-6 w-6 text-primary-glow" />
         </div>
 
-        {submitted ? (
-          <div className="rounded-2xl border border-success/30 bg-success/10 p-6 text-sm text-foreground">
-            <div className="text-base font-medium">Thank you — we've received your details.</div>
-            <p className="mt-2 text-muted-foreground">
-              A dedicated CA will reach out within 4 working hours to walk you through your eligibility
-              and next steps.
-            </p>
+        <div className="space-y-3.5">
+          <Field label="Full Name" name="name" placeholder="As per passport" />
+          <Field label="WhatsApp Number" name="phone" placeholder="+971…" />
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glow-blue mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition hover:brightness-110"
+          >
+            Pay ₹999
+            <ArrowRight className="h-4 w-4" />
+          </a>
+          <div className="flex items-center justify-center gap-2 pt-2 text-[11px] text-muted-foreground">
+            <Lock className="h-3 w-3" /> 100% confidential · CA-managed · No spam
           </div>
-        ) : (
-          <form onSubmit={onSubmit} className="space-y-3.5">
-            <Field label="Full Name" name="name" placeholder="As per passport" required />
-            <div className="grid grid-cols-2 gap-3">
-              <Field label="Country of Residence" name="country" placeholder="UAE, USA, UK…" required />
-              <Field label="WhatsApp Number" name="phone" placeholder="+971…" required />
-            </div>
-            <Field label="Email" name="email" type="email" placeholder="you@email.com" required />
-            <Field label="Property Location" name="location" placeholder="City / State in India" required />
-            <div className="grid grid-cols-2 gap-3">
-              <Field label="Expected Sale Value" name="value" placeholder="₹ in lakhs / crore" required />
-              <Field label="Planned Sale Date" name="date" type="month" required />
-            </div>
-            <button
-              type="submit"
-              className="glow-blue mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition hover:brightness-110"
-            >
-              Check My Eligibility
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <div className="flex items-center justify-center gap-2 pt-2 text-[11px] text-muted-foreground">
-              <Lock className="h-3 w-3" /> 100% confidential · CA-managed · No spam
-            </div>
-          </form>
-        )}
+        </div>
       </div>
     </div>
   );
@@ -223,23 +201,20 @@ function Field({
   name,
   type = "text",
   placeholder,
-  required,
 }: {
   label: string;
   name: string;
   type?: string;
   placeholder?: string;
-  required?: boolean;
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs text-muted-foreground">{label}</span>
+      <span className="mb-1.5 block text-xs font-medium text-foreground/80">{label}</span>
       <input
         type={type}
         name={name}
         placeholder={placeholder}
-        required={required}
-        className="w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+        className="w-full rounded-xl border border-foreground/20 bg-background/80 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
       />
     </label>
   );
@@ -286,7 +261,6 @@ function Problem() {
         />
 
         <div className="mt-14 grid gap-5 lg:grid-cols-2">
-          {/* Without */}
           <div className="soft-card relative overflow-hidden p-7 sm:p-8">
             <div className="mb-6 flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-full bg-destructive/15 text-destructive">
@@ -306,7 +280,6 @@ function Problem() {
             </dl>
           </div>
 
-          {/* With */}
           <div className="soft-card relative overflow-hidden p-7 sm:p-8">
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
             <div className="relative">
@@ -408,8 +381,9 @@ function Solution() {
 /* ---------- Why Us ---------- */
 function WhyUs() {
   const features = [
-    { icon: Clock, t: "30+ years of tax experience", d: "Specialised expertise in NRI taxation and property transactions." },
-    { icon: Users, t: "500+ successful NRI cases", d: "Extensive experience handling Section 197 applications end-to-end." },
+    { icon: Award, t: "1000+ certificates issued", d: "A proven track record of successful Lower TDS Certificate filings for NRIs worldwide." },
+    { icon: Globe2, t: "50+ countries served", d: "NRIs from across the globe trust us with their India property transactions." },
+    { icon: Users, t: "25 years of legacy", d: "Decades of specialised expertise in NRI taxation and property compliance." },
     { icon: FileCheck2, t: "end-to-end management", d: "Documentation, filing, follow-up and compliance handled for you." },
     { icon: TrendingUp, t: "fast turnaround", d: "Quick preparation and proactive department follow-ups." },
     { icon: Globe2, t: "100% remote process", d: "No India visit required. Everything managed online." },
@@ -499,107 +473,6 @@ function Included() {
   );
 }
 
-/* ---------- Pricing ---------- */
-function Pricing() {
-  return (
-    <section id="pricing" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHead
-          eyebrow="Pricing"
-          title={
-            <>
-              simple, <span className="font-serif-italic">fixed</span> pricing
-            </>
-          }
-          subtitle="No hidden charges. Professional CA-managed service from start to finish."
-        />
-        <div className="mx-auto mt-14 grid max-w-5xl gap-5 lg:grid-cols-2">
-          <PricingCard
-            name="Standard"
-            price="24,999"
-            features={[
-              "Eligibility assessment",
-              "Capital gains calculation",
-              "Form 13 filing",
-              "Follow-up support",
-              "Certificate delivery",
-            ]}
-            cta="Get Started"
-          />
-          <PricingCard
-            name="Priority"
-            price="39,999"
-            featured
-            features={[
-              "Everything in Standard",
-              "Priority processing",
-              "Dedicated CA support",
-              "Buyer coordination assistance",
-              "Enhanced query handling",
-              "Faster response timelines",
-            ]}
-            cta="Apply Now"
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PricingCard({
-  name,
-  price,
-  features,
-  cta,
-  featured,
-}: {
-  name: string;
-  price: string;
-  features: string[];
-  cta: string;
-  featured?: boolean;
-}) {
-  return (
-    <div
-      className={`relative rounded-3xl p-8 ${
-        featured
-          ? "border border-primary/40 bg-gradient-to-b from-primary/10 to-card glow-blue"
-          : "border border-border bg-card"
-      }`}
-    >
-      {featured && (
-        <span className="absolute -top-3 left-8 rounded-full bg-primary px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-primary-foreground">
-          Most Popular
-        </span>
-      )}
-      <div className="text-xs uppercase tracking-wider text-muted-foreground">{name} Plan</div>
-      <div className="mt-4 flex items-baseline gap-2">
-        <span className="text-2xl text-muted-foreground">₹</span>
-        <span className="text-5xl font-medium tracking-tight">{price}</span>
-        <span className="text-sm text-muted-foreground">+ GST</span>
-      </div>
-      <ul className="mt-7 space-y-3 text-sm">
-        {features.map((f) => (
-          <li key={f} className="flex items-start gap-3">
-            <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary-glow" />
-            <span className="text-foreground/90">{f}</span>
-          </li>
-        ))}
-      </ul>
-      <a
-        href="#lead-form"
-        className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition ${
-          featured
-            ? "bg-primary text-primary-foreground hover:brightness-110"
-            : "border border-border bg-secondary/60 text-foreground hover:bg-accent"
-        }`}
-      >
-        {cta} <ArrowRight className="h-4 w-4" />
-      </a>
-    </div>
-  );
-}
-
 /* ---------- FAQ ---------- */
 function FAQ() {
   const faqs = [
@@ -613,7 +486,7 @@ function FAQ() {
     },
     {
       q: "How long does the process take?",
-      a: "Typically a few weeks depending on documentation readiness and Income Tax Department processing timelines. Priority Plan clients receive faster turnaround.",
+      a: "Typically a few weeks depending on documentation readiness and Income Tax Department processing timelines.",
     },
     {
       q: "Can I apply after the property sale?",
@@ -677,13 +550,24 @@ function FinalCTA() {
             The earlier you apply, the better your chances of receiving maximum sale proceeds without
             excessive TDS deductions.
           </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
             <a
-              href="#lead-form"
-              className="glow-blue inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground transition hover:brightness-110"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glow-blue inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-medium text-primary-foreground transition hover:brightness-110 sm:w-auto"
             >
-              Start My Lower TDS Application
-              <ArrowRight className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4" />
+              WhatsApp Us
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border bg-secondary/60 px-7 py-4 text-sm font-medium text-foreground transition hover:bg-accent sm:w-auto"
+            >
+              <Linkedin className="h-4 w-4" />
+              Connect on LinkedIn
             </a>
           </div>
           <div className="mt-6 text-xs text-muted-foreground">
@@ -717,12 +601,12 @@ function Footer() {
           </ul>
         </div>
         <div>
-          <div className="text-xs uppercase tracking-wider text-muted-foreground">Services</div>
+          <div className="text-xs uppercase tracking-wider text-muted-foreground">Connect</div>
           <ul className="mt-4 space-y-2.5 text-sm">
             <li><a href="#lead-form" className="hover:text-foreground text-muted-foreground">lower TDS certificate</a></li>
-            <li><a href="#pricing" className="hover:text-foreground text-muted-foreground">pricing</a></li>
             <li><a href="#faq" className="hover:text-foreground text-muted-foreground">faq</a></li>
-            <li><a href="https://wa.me/918080918797" className="hover:text-foreground text-muted-foreground">whatsapp an expert</a></li>
+            <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground text-muted-foreground">whatsapp an expert</a></li>
+            <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground text-muted-foreground">linkedin</a></li>
           </ul>
         </div>
       </div>
@@ -740,10 +624,12 @@ function StickyMobileCTA() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 p-3 backdrop-blur md:hidden">
       <a
-        href="#lead-form"
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className="glow-blue flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground"
       >
-        Check My Eligibility <ArrowRight className="h-4 w-4" />
+        <MessageCircle className="h-4 w-4" /> Pay ₹999 on WhatsApp
       </a>
     </div>
   );
