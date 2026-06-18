@@ -9,8 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LowerTdsCertificateRouteImport } from './routes/lower-tds-certificate'
 import { Route as IndexRouteImport } from './routes/index'
 
+const LowerTdsCertificateRoute = LowerTdsCertificateRouteImport.update({
+  id: '/lower-tds-certificate',
+  path: '/lower-tds-certificate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +25,39 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/lower-tds-certificate': typeof LowerTdsCertificateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/lower-tds-certificate': typeof LowerTdsCertificateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/lower-tds-certificate': typeof LowerTdsCertificateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/lower-tds-certificate'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/lower-tds-certificate'
+  id: '__root__' | '/' | '/lower-tds-certificate'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LowerTdsCertificateRoute: typeof LowerTdsCertificateRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/lower-tds-certificate': {
+      id: '/lower-tds-certificate'
+      path: '/lower-tds-certificate'
+      fullPath: '/lower-tds-certificate'
+      preLoaderRoute: typeof LowerTdsCertificateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LowerTdsCertificateRoute: LowerTdsCertificateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
