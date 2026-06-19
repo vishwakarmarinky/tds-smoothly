@@ -17,6 +17,7 @@ import {
   MessageCircle,
   Linkedin,
   Award,
+  Star,
 } from "lucide-react";
 
 const WHATSAPP_URL = "https://wa.me/918080918797";
