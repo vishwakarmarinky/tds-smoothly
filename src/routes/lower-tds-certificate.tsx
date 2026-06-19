@@ -103,6 +103,32 @@ function Header() {
   );
 }
 
+/* ---------- Trust Banner ---------- */
+function TrustBanner() {
+  return (
+    <section className="border-b border-border bg-secondary/30">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-3 sm:flex-row sm:px-8">
+        <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+          <Star className="h-4 w-4 fill-primary text-primary" />
+          <span>Trusted by NRIs worldwide</span>
+        </div>
+        <div className="flex items-center gap-6 sm:gap-8">
+          {[
+            { v: "1000+", l: "Certificates Issued" },
+            { v: "50+", l: "Countries" },
+            { v: "25 Years", l: "of Legacy" },
+          ].map((s) => (
+            <div key={s.l} className="text-center">
+              <div className="text-sm font-semibold text-foreground">{s.v}</div>
+              <div className="text-[11px] text-muted-foreground">{s.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Hero ---------- */
 function Hero() {
   return (
