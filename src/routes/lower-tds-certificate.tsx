@@ -47,6 +47,7 @@ function LowerTDSPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <TrustBanner />
       <main>
         <Hero />
         <Problem />
