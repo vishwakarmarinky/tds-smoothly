@@ -425,7 +425,7 @@ function WhyUs() {
           eyebrow="Why Choose Us"
           title={
             <>
-              trusted by NRIs <span className="font-serif-italic">across the globe</span>
+              trusted by <span className="normal-case">NRIs</span> <span className="font-serif-italic">across the globe</span>
             </>
           }
         />
