@@ -17,6 +17,7 @@ import {
   MessageCircle,
   Linkedin,
   Award,
+  Star,
 } from "lucide-react";
 
 const WHATSAPP_URL = "https://wa.me/918080918797";
@@ -46,6 +47,7 @@ function LowerTDSPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
+      <TrustBanner />
       <main>
         <Hero />
         <Problem />
@@ -101,6 +103,32 @@ function Header() {
   );
 }
 
+/* ---------- Trust Banner ---------- */
+function TrustBanner() {
+  return (
+    <section className="border-b border-border bg-secondary/30">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-3 sm:flex-row sm:px-8">
+        <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+          <Star className="h-4 w-4 fill-primary text-primary" />
+          <span>Trusted by NRIs worldwide</span>
+        </div>
+        <div className="flex items-center gap-6 sm:gap-8">
+          {[
+            { v: "1000+", l: "Certificates Issued" },
+            { v: "50+", l: "Countries" },
+            { v: "25 Years", l: "of Legacy" },
+          ].map((s) => (
+            <div key={s.l} className="text-center">
+              <div className="text-sm font-semibold text-foreground">{s.v}</div>
+              <div className="text-[11px] text-muted-foreground">{s.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Hero ---------- */
 function Hero() {
   return (
@@ -142,19 +170,15 @@ function Hero() {
               WhatsApp an Expert
               <MessageCircle className="h-4 w-4 text-success" />
             </a>
-          </div>
-
-          <div className="mt-10 grid w-full max-w-2xl grid-cols-3 gap-x-6 gap-y-4 text-sm">
-            {[
-              { v: "1000+", l: "Certificates Issued" },
-              { v: "50+", l: "Countries" },
-              { v: "25 Years", l: "of Legacy" },
-            ].map((s) => (
-              <div key={s.l}>
-                <div className="text-2xl font-medium text-foreground">{s.v}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{s.l}</div>
-              </div>
-            ))}
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/40 px-6 py-3.5 text-sm text-foreground backdrop-blur transition hover:bg-accent"
+            >
+              Connect to LinkedIn
+              <Linkedin className="h-4 w-4" />
+            </a>
           </div>
         </div>
 
@@ -184,7 +208,7 @@ function LeadForm() {
             rel="noopener noreferrer"
             className="glow-blue mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition hover:brightness-110"
           >
-            Pay ₹999
+            Pay ₹999 → Get your certificate
             <ArrowRight className="h-4 w-4" />
           </a>
           <div className="flex items-center justify-center gap-2 pt-2 text-[11px] text-muted-foreground">
