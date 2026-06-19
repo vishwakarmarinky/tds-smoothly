@@ -208,7 +208,7 @@ function LeadForm() {
             rel="noopener noreferrer"
             className="glow-blue mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition hover:brightness-110"
           >
-            Pay ₹999
+            Pay ₹999 → Get your certificate
             <ArrowRight className="h-4 w-4" />
           </a>
           <div className="flex items-center justify-center gap-2 pt-2 text-[11px] text-muted-foreground">
