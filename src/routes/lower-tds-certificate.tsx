@@ -170,19 +170,15 @@ function Hero() {
               WhatsApp an Expert
               <MessageCircle className="h-4 w-4 text-success" />
             </a>
-          </div>
-
-          <div className="mt-10 grid w-full max-w-2xl grid-cols-3 gap-x-6 gap-y-4 text-sm">
-            {[
-              { v: "1000+", l: "Certificates Issued" },
-              { v: "50+", l: "Countries" },
-              { v: "25 Years", l: "of Legacy" },
-            ].map((s) => (
-              <div key={s.l}>
-                <div className="text-2xl font-medium text-foreground">{s.v}</div>
-                <div className="mt-1 text-xs text-muted-foreground">{s.l}</div>
-              </div>
-            ))}
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/40 px-6 py-3.5 text-sm text-foreground backdrop-blur transition hover:bg-accent"
+            >
+              Connect to LinkedIn
+              <Linkedin className="h-4 w-4" />
+            </a>
           </div>
         </div>
 
