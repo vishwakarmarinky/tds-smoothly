@@ -278,7 +278,7 @@ function Problem() {
           eyebrow="The Problem"
           title={
             <>
-              why most NRIs lose <span className="font-serif-italic text-primary-glow">lakhs</span> during property sales
+              why most <span className="normal-case">NRIs</span> lose <span className="font-serif-italic text-primary-glow">lakhs</span> during property sales
             </>
           }
           subtitle="When an NRI sells property in India, buyers must deduct TDS at rates up to 20–30% of the sale value — often far more than the actual tax liability. The excess stays blocked for 12–18 months."
