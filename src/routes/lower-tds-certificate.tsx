@@ -677,7 +677,7 @@ function StickyMobileCTA() {
         rel="noopener noreferrer"
         className="glow-blue flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground"
       >
-        Get My Free Cost Estimate ->
+        Get My Free Cost Estimate {"->"}
       </a>
     </div>
   );
