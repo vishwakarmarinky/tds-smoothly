@@ -211,9 +211,33 @@ function LeadForm() {
             Get My Free Cost Estimate&nbsp;
             <ArrowRight className="h-4 w-4" />
           </a>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 pt-2 text-xs font-medium text-success hover:underline"
+          >
+            <MessageCircle className="h-3.5 w-3.5" /> Prefer WhatsApp? +91 80809 18797
+          </a>
+          <div className="flex items-center justify-center gap-1.5 pt-1 text-xs text-muted-foreground">
+            <ShieldCheck className="h-3.5 w-3.5 text-primary-glow" />
+            <span>
+              Reviewed by{" "}
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-primary-glow hover:underline"
+              >
+                CA Rinky Vishwakarma
+              </a>
+              , MCA & Company Law expert
+            </span>
+          </div>
           <div className="flex items-center justify-center gap-2 pt-2 text-[11px] text-muted-foreground">
             <Lock className="h-3 w-3" /> 100% confidential · CA-managed · No spam
           </div>
+
         </div>
       </div>
     </div>
