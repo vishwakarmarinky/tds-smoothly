@@ -190,55 +190,117 @@ function Hero() {
 
 /* ---------- Lead Form ---------- */
 function LeadForm() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !phone.trim()) return;
+    setSubmitting(true);
+    // Simulate submission. Replace with real endpoint when backend is wired.
+    await new Promise((r) => setTimeout(r, 600));
+    setSubmitting(false);
+    setSubmitted(true);
+  };
+
   return (
     <div id="lead-form" className="relative w-full scroll-mt-24 self-start lg:sticky lg:top-24">
       <div className="absolute -inset-px rounded-3xl bg-gradient-to-b from-primary/30 to-transparent opacity-50 blur-xl" />
       <div className="relative rounded-3xl border border-border bg-card/80 p-6 backdrop-blur sm:p-8">
-        <div className="mb-6 flex items-center justify-between">
-          <h3 className="text-xl font-medium lowercase">tell us about your sale</h3>
-          <BadgeCheck className="h-6 w-6 text-primary-glow" />
-        </div>
+        {submitted ? (
+          <div className="flex flex-col items-center py-6 text-center">
+            <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-success/15 ring-4 ring-success/10">
+              <Check className="h-8 w-8 text-success" strokeWidth={3} />
+            </div>
+            <h3 className="text-xl font-medium text-foreground">Thank you, {name.split(" ")[0]}!</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              We&rsquo;ve received your application. Our team will contact you on WhatsApp within{" "}
+              <span className="font-medium text-foreground">the next few hours</span> to discuss your
+              Lower TDS Certificate.
+            </p>
+            <div className="mt-6 w-full rounded-2xl border border-border/60 bg-background/60 p-4 text-left text-xs text-muted-foreground">
+              <div className="mb-2 flex items-center gap-2 font-medium text-foreground/90">
+                <ShieldCheck className="h-4 w-4 text-primary-glow" /> What happens next
+              </div>
+              <ol className="list-decimal space-y-1 pl-5">
+                <li>A CA reviews your details &amp; eligibility.</li>
+                <li>We share a clear quote and document checklist on WhatsApp.</li>
+                <li>We prepare and file Form 13 with the Income Tax Department.</li>
+              </ol>
+            </div>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-success/40 bg-success/10 px-5 py-2.5 text-xs font-medium text-success hover:bg-success/15"
+            >
+              <MessageCircle className="h-4 w-4" /> Message us on WhatsApp now
+            </a>
+          </div>
+        ) : (
+          <>
+            <div className="mb-6 flex items-center justify-between">
+              <h3 className="text-xl font-medium lowercase">tell us about your sale</h3>
+              <BadgeCheck className="h-6 w-6 text-primary-glow" />
+            </div>
 
-        <div className="space-y-3.5">
-          <Field label="Full Name" name="name" placeholder="As per passport" />
-          <Field label="WhatsApp Number" name="phone" placeholder="+971…" />
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glow-blue mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition hover:brightness-110"
-          >
-            Get My Free Cost Estimate&nbsp;
-            <ArrowRight className="h-4 w-4" />
-          </a>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 pt-2 text-xs font-medium text-success hover:underline"
-          >
-            <MessageCircle className="h-3.5 w-3.5" /> Prefer WhatsApp? +91 80809 18797
-          </a>
-          <div className="flex items-center justify-center gap-1.5 pt-1 text-xs text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5 text-primary-glow" />
-            <span>
-              Reviewed by{" "}
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <Field
+                label="Full Name"
+                name="name"
+                placeholder="As per passport"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+              <Field
+                label="WhatsApp Number"
+                name="phone"
+                type="tel"
+                placeholder="+971…"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+              />
+              <button
+                type="submit"
+                disabled={submitting}
+                className="glow-blue mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition hover:brightness-110 disabled:opacity-70"
+              >
+                {submitting ? "Submitting…" : "Get My Free Cost Estimate"}
+                <ArrowRight className="h-4 w-4" />
+              </button>
               <a
-                href={LINKEDIN_URL}
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-primary-glow hover:underline"
+                className="flex items-center justify-center gap-2 pt-2 text-xs font-medium text-success hover:underline"
               >
-                CA Rinky Vishwakarma
+                <MessageCircle className="h-3.5 w-3.5" /> Prefer WhatsApp? +91 80809 18797
               </a>
-              , MCA & Company Law expert
-            </span>
-          </div>
-          <div className="flex items-center justify-center gap-2 pt-2 text-[11px] text-muted-foreground">
-            <Lock className="h-3 w-3" /> 100% confidential · CA-managed · No spam
-          </div>
-
-        </div>
+              <div className="flex items-center justify-center gap-1.5 pt-1 text-xs text-muted-foreground">
+                <ShieldCheck className="h-3.5 w-3.5 text-primary-glow" />
+                <span>
+                  Reviewed by{" "}
+                  <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-primary-glow hover:underline"
+                  >
+                    CA Rinky Vishwakarma
+                  </a>
+                  , MCA &amp; Company Law expert
+                </span>
+              </div>
+              <div className="flex items-center justify-center gap-2 pt-2 text-[11px] text-muted-foreground">
+                <Lock className="h-3 w-3" /> 100% confidential · CA-managed · No spam
+              </div>
+            </form>
+          </>
+        )}
       </div>
     </div>
   );
@@ -249,11 +311,17 @@ function Field({
   name,
   type = "text",
   placeholder,
+  value,
+  onChange,
+  required,
 }: {
   label: string;
   name: string;
   type?: string;
   placeholder?: string;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  required?: boolean;
 }) {
   return (
     <label className="block">
@@ -262,11 +330,15 @@ function Field({
         type={type}
         name={name}
         placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        required={required}
         className="w-full rounded-xl border border-foreground/20 bg-background/80 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
       />
     </label>
   );
 }
+
 
 /* ---------- Section heading helper ---------- */
 function SectionHead({
