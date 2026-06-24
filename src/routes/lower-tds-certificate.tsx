@@ -218,7 +218,7 @@ function LeadForm() {
 
   return (
     <div id="lead-form" className="relative w-full scroll-mt-24 self-start lg:sticky lg:top-24">
-      <div className="absolute -inset-px rounded-3xl bg-gradient-to-b from-primary/30 to-transparent opacity-50 blur-xl" />
+      <div aria-hidden className="pointer-events-none absolute -inset-px rounded-3xl bg-gradient-to-b from-primary/30 to-transparent opacity-50 blur-xl" />
       <div className="relative rounded-3xl border border-border bg-card/80 p-6 backdrop-blur sm:p-8">
         {submitted ? (
           <div className="flex flex-col items-center py-6 text-center">
