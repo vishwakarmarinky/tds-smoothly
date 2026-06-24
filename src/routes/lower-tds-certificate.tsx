@@ -199,11 +199,22 @@ function LeadForm() {
     e.preventDefault();
     if (!name.trim() || !phone.trim()) return;
     setSubmitting(true);
-    // Simulate submission. Replace with real endpoint when backend is wired.
-    await new Promise((r) => setTimeout(r, 600));
+
+    // No database connected — forward the lead to WhatsApp with details prefilled.
+    const message =
+      `Hi, I'd like a Lower TDS Certificate (Form 13) cost estimate.%0A%0A` +
+      `*Name:* ${encodeURIComponent(name)}%0A` +
+      `*WhatsApp:* ${encodeURIComponent(phone)}`;
+    const waUrl = `${WHATSAPP_URL}?text=${message}`;
+
+    // Open WhatsApp in a new tab so the user can send the message.
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
+    await new Promise((r) => setTimeout(r, 400));
     setSubmitting(false);
     setSubmitted(true);
   };
+
 
   return (
     <div id="lead-form" className="relative w-full scroll-mt-24 self-start lg:sticky lg:top-24">
