@@ -241,14 +241,18 @@ function LeadForm() {
                 <li>We prepare and file Form 13 with the Income Tax Department.</li>
               </ol>
             </div>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-success/40 bg-success/10 px-5 py-2.5 text-xs font-medium text-success hover:bg-success/15"
+            <button
+              type="button"
+              onClick={() => {
+                setSubmitted(false);
+                setName("");
+                setPhone("");
+              }}
+              className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background/60 px-5 py-2.5 text-xs font-medium text-foreground hover:bg-background"
             >
-              <MessageCircle className="h-4 w-4" /> Message us on WhatsApp now
-            </a>
+              <ArrowRight className="h-4 w-4" /> Submit Again
+            </button>
+
           </div>
         ) : (
           <>
